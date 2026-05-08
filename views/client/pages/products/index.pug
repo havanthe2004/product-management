@@ -1,0 +1,26 @@
+extends ../../layouts/default.pug
+
+block main
+   .product-list
+      each product in products
+        .product-card
+          img.product-image(src=product.thumbnail, alt=product.title)
+
+          .product-info
+            h2.product-title= product.title
+            p.product-desc= product.description
+
+            .price-box
+              if product.discountPercentage > 0
+                span.old-price= product.price + "đ"
+                span.discount= "-" + product.discountPercentage + "%"
+                span.new-price= product.newPrice + "đ"
+              else
+                span.new-price= product.price + "đ"
+
+            p.stock Tồn kho: #{product.stock}
+
+            if product.status === "active"
+              span.status.active Còn bán
+            else
+              span.status.inactive Ngừng bán
