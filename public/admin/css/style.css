@@ -1,0 +1,53 @@
+.header {
+    background: black;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header .inner-logo a {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+/* Layout tổng */
+.layout {
+    display: flex;
+}
+
+/* Sidebar */
+.sider {
+    width: 200px;
+    background: #323232;
+    color: white;
+    height: calc(100vh - 56px);
+    position: fixed;
+    top: 56px;
+    left: 0;
+    padding: 20px;
+}
+
+.sider .inner-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sider .inner-menu ul li a {
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+    color: white;
+    padding: 6px 10px;
+    border-bottom: 1px solid #515151;
+}
+
+/* Main content */
+.main {
+    margin-left: 200px;
+    padding: 15px;
+    width: calc(100% - 200px);
+}
