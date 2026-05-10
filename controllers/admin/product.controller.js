@@ -1,11 +1,41 @@
 const Product = require("../../models/product.model")
 module.exports.index = async (req, res) => {
-    const listProduct = await Product.find({
-        deleted : false
 
-    })
+    const filterStatus = [
+        {
+            name: "Tất cả",
+            status: "",
+            class: ""
+        },
 
-    console.log(listProduct)
+        {
+            name: "Hoạt động",
+            status: "active",
+            class: ""
+        },
+        {
+            name: "Dừng hoạt động",
+            status: "inactive",
+            class: ""
+        },
+    ]
 
-      res.render("admin/pages/products/index.pug",{pageTitle: "Giới thiệu", products: listProduct})
+    if (req.query.status) {
+        const index = filterStatus.findIndex(item => item.status === req.query.status)
+        filterStatus[index].class = "active"
+    } else {
+        const index = filterStatus.findIndex(item => item.status === '')
+        filterStatus[index].class = "active"
+    }
+    const find = {
+        deleted: false
+    }
+    if (req.query.status) {
+        find.status = req.query.status
+    }
+    const listProduct = await Product.find(find)
+
+
+
+    res.render("admin/pages/products/index.pug", { pageTitle: "Quản lý sản phẩm", products: listProduct, filterStatus: filterStatus })
 }
